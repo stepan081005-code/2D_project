@@ -28,6 +28,10 @@ struct {
 	int x = 200;
 	int y = 300;
 }cup;
+struct {
+	int x = player.x + 102;
+	int y = player.y + 100;
+}shot;
 
 
 
@@ -212,6 +216,7 @@ void UpdateImage()
 
 
 	WriteText(100, 60, "колизия");
+	
 }
 
 
@@ -249,17 +254,34 @@ void cool()
 		int b = min(up , dawn);
 		if (a > b)
 		{
-			if (up > dawn)
-				player.y = cup.y- 200;
-			else
-				player.y = cup.y + 50;
+			
+			
+				if (up > dawn)
+				{
+					player.y = cup.y - 200;
+					cup.y += 1;
+			    }
+				else
+				{
+					player.y = cup.y + 50;
+					cup.y -= 1;
+				}
+
 		}
 		else
 		{
 			if (left > right)
+			{
 				player.x = cup.x - 100;
+				cup.x += 1;
+			}
+
 			else
+
+			{
 				player.x = cup.x + 50;
+				cup.x -= 1;
+			}
 
 
 		}
@@ -295,8 +317,14 @@ void UpdateKeyCode()
 	if (GetAsyncKeyState('D'))
 	{
 		player.x += 2;
-
 	
+	
+	}
+
+	if (GetAsyncKeyState('E'))
+	{
+		ShowBitmap(window.contx, shot.x, shot.y, 20, 5, GetHBITMAP("shot.bmp"));
+
 	}
 	
 	//выход из приложения на ESC
