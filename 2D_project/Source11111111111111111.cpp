@@ -321,7 +321,7 @@ void UpdateKeyCode()
 	
 	}
 
-	if (GetAsyncKeyState('E'))
+	if (GetAsyncKeyState('E')) 
 	{
 		ShowBitmap(window.contx, shot.x, shot.y, 20, 5, GetHBITMAP("shot.bmp"));
 
