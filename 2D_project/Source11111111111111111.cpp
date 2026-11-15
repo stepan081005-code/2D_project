@@ -213,8 +213,6 @@ void UpdateImage()
 	ShowBitmap(window.contx, 0, 0, window.width, window.height, GetHBITMAP("forest.bmp"));
 	ShowBitmap(window.contx, player.x, player.y, 100,200, GetHBITMAP("player.bmp"));
 	ShowBitmap(window.contx, cup.x, cup.y, 50, 50, GetHBITMAP("cup.bmp"));
-
-
 	WriteText(100, 60, "колизия");
 	
 }
@@ -227,6 +225,7 @@ void InitApp()
 	window.dev_cont = GetDC(window.hWnd);
 	window.contx = CreateCompatibleDC(window.dev_cont);
 	SelectObject(window.contx, CreateCompatibleBitmap(window.dev_cont, window.width, window.height));
+
 }
 void cool()
 {
@@ -252,21 +251,19 @@ void cool()
 			 WriteText(100, 160, ConvertNumInText(up), RGB(255, 0, 0));*/
 		int a = min(left, right);
 		int b = min(up , dawn);
+
 		if (a > b)
 		{
-			
-			
-				if (up > dawn)
-				{
-					player.y = cup.y - 200;
-					cup.y += 1;
-			    }
-				else
-				{
+			if (up > dawn)
+			{
+				player.y = cup.y - 200;
+				cup.y += 1;
+			}
+			else
+			{
 					player.y = cup.y + 50;
 					cup.y -= 1;
-				}
-
+			}
 		}
 		else
 		{
@@ -275,16 +272,22 @@ void cool()
 				player.x = cup.x - 100;
 				cup.x += 1;
 			}
-
 			else
-
 			{
 				player.x = cup.x + 50;
 				cup.x -= 1;
 			}
-
-
 		}
+	}
+}
+
+void boom()
+{
+	if (GetAsyncKeyState('E'))
+	{
+
+		ShowBitmap(window.contx, player.x + 102, player.y + 100, 20, 5, GetHBITMAP("shot.bmp"));
+
 	}
 
 }
@@ -293,7 +296,7 @@ void cool()
 void UpdateApp()
 {
 	cool();
-
+	boom();
 }
 
 
@@ -321,11 +324,7 @@ void UpdateKeyCode()
 	
 	}
 
-	if (GetAsyncKeyState('E')) 
-	{
-		ShowBitmap(window.contx, shot.x, shot.y, 20, 5, GetHBITMAP("shot.bmp"));
-
-	}
+	
 	
 	//выход из приложения на ESC
 	if (GetAsyncKeyState(VK_ESCAPE))
