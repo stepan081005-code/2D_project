@@ -32,8 +32,30 @@ struct {
 	int x = player.x + 102;
 	int y = player.y + 100;
 }shot;
+struct {
+	int x = 100;
+	int y = 200;
+}bandit;
 
-
+bool ddddd (
+	int x1, int y1, 
+	int w1, int h1,
+	int x2, int y2,
+	int w2, int h2
+)
+{
+	if (x1 < x2 + w2 &&
+		x1 + w1 > x2 &&
+		y1 < y2 + h2 &&
+		y1 + h1 > y2)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
 
 
 
@@ -205,7 +227,15 @@ void WriteText(int x, int y, LPCSTR Text, COLORREF color = RGB(255, 255, 255))
 	DeleteObject(hFont);
 }
 
+int power;
+int r = 200;
+bool enemy = true;
+bool bomb = false;
+int LR = 1;
+int UD = 0;
+
 //обновление изображений
+
 void UpdateImage()
 {
 	BitBlt(window.dev_cont, 0, 0, window.width, window.height, window.contx, 0, 0, SRCCOPY);
@@ -213,6 +243,10 @@ void UpdateImage()
 	ShowBitmap(window.contx, 0, 0, window.width, window.height, GetHBITMAP("forest.bmp"));
 	ShowBitmap(window.contx, player.x, player.y, 100,200, GetHBITMAP("player.bmp"));
 	ShowBitmap(window.contx, cup.x, cup.y, 50, 50, GetHBITMAP("cup.bmp"));
+	if (enemy == true)
+	{
+		ShowBitmap(window.contx, bandit.x, bandit.y, 100, 200, GetHBITMAP("bandit.bmp"));
+	}
 	WriteText(100, 60, "колизия");
 	
 }
@@ -229,10 +263,12 @@ void InitApp()
 }
 void cool()
 {
-	if (player.x < cup.x + 50 &&
-		player.x + 100 > cup.x &&
-		player.y < cup.y + 50 &&
-		player.y + 200 > cup.y)
+	if (ddddd(
+		player.x, player.y,
+		100, 200,
+		cup.x, cup.y,
+		50, 50
+	))
 	{
 		int right = player.x + 100 - cup.x ;
 		int left = cup.x +50 - player.x;
@@ -280,23 +316,113 @@ void cool()
 		}
 	}
 }
-
+void ban() 
+{
+	if (player.x < bandit.x + 50 + r &&
+		player.x + 100 > bandit.x + 50 - r &&
+		player.y < bandit.y + 100 + r &&
+		player.y + 200 > bandit.y + 100 - r)
+	{
+		if (bandit.x > player.x)
+		{
+			bandit.x -= 1;
+		}
+		else
+		{
+			bandit.x += 1;
+		}
+		if (bandit.y > player.y)
+		{
+			bandit.y -= 1;
+		}
+		else
+		{
+			bandit.y += 1;
+		}
+	}
+}
 void boom()
 {
+
+
 	if (GetAsyncKeyState('E'))
 	{
+		shot.x = player.x + 102;
+		shot.y = player.y + 100;
+		bomb = true;
+	}
+	if (bomb == false)
+	{
 
-		ShowBitmap(window.contx, player.x + 102, player.y + 100, 20, 5, GetHBITMAP("shot.bmp"));
 
 	}
+	else 
+	{
+		ShowBitmap(window.contx, shot.x, shot.y, 20, 5, GetHBITMAP("shot.bmp"));
+		if (LR == 1)
+		{
+			shot.x += 10;
+		}
+		else if (LR == -1)
+		{
+			shot.x -= 10;
+		}
+		if (UD == 1)
+		{
+			shot.y += 10;
+		}
+		else if (UD == -1)
+		{
+			shot.y -= 10;
+		}
 
+	}
+	
+
+
+}
+void cool1 ()
+{
+	if (ddddd(
+		shot.x, shot.y,
+		20, 5,
+		cup.x, cup.y,
+		50, 50
+	))
+	{
+		bomb = false;
+		power = 50;
+		
+	}
+	if (power != 0)
+	{
+		cup.x += 10;
+		power -= 10;
+	}
+
+}
+void kill() 
+{
+	if (ddddd(
+		shot.x, shot.y,
+		20, 5,
+		bandit.x, bandit.y,
+		100, 200
+	))
+	{
+		bomb = false;
+		enemy = false;
+	}
 }
 
 //обновление приложения
 void UpdateApp()
 {
 	cool();
+	cool1();
 	boom();
+	ban();
+	kill();
 }
 
 
@@ -306,22 +432,26 @@ void UpdateKeyCode()
 	if (GetAsyncKeyState('A'))
 	{
 		player.x -= 2;
-
+		LR = -1;
+		UD = 0;
 	}
 	if (GetAsyncKeyState('W'))
 	{
 		player.y -= 2;
+		LR = 0;
+		UD = -1;
 	}
 	if (GetAsyncKeyState('S'))
 	{
 		player.y += 2;
-
+		UD = 1;
+		LR = 0;
 	}
 	if (GetAsyncKeyState('D'))
 	{
 		player.x += 2;
-	
-	
+		UD = 0;
+		LR = 1;
 	}
 
 	
